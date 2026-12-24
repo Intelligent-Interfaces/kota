@@ -91,5 +91,16 @@ else
     echo "⚠️ go not installed, skipping Go checks."
 fi
 
+# 5. Check staged Markdown files for prose ampersands
+STAGED_MD=$(git diff --cached --name-only --diff-filter=ACM -- '*.md')
+if [ -n "$STAGED_MD" ] && command -v python3 &> /dev/null; then
+    echo "Checking staged Markdown files for disallowed '&'..."
+    echo "$STAGED_MD" | xargs python3 scripts/check_no_ampersand.py
+    if [ $? -ne 0 ]; then
+        echo "❌ Prose ampersand check failed. Replace '&' with 'and' outside code/math."
+        exit 1
+    fi
+fi
+
 echo "✅ All pre-commit checks passed!"
 exit 0

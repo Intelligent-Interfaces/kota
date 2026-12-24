@@ -29,3 +29,39 @@ jobs:
             build
             revert
           requireScope: false
+
+      - name: Forbid ampersand in PR title and prose body
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+
+          def strip_non_prose(text: str) -> str:
+              for pattern in (
+                  r"(```.*?```|~~~.*?~~~)",
+                  r"(\$\$.*?\$\$|\\\[.*?\\\])",
+                  r"`[^`\n]+`",
+                  r"(\$[^$\n]+\$|\\\([^)\n]+\\\))",
+                  r"https?://\S+",
+                  r"&[A-Za-z0-9#]+;",
+              ):
+                  text = re.sub(pattern, "", text, flags=re.DOTALL)
+              return text
+
+          errors = []
+          title = os.environ.get("PR_TITLE", "")
+          body = os.environ.get("PR_BODY", "")
+
+          if "&" in title:
+              errors.append("PR title contains '&'. Write 'and' instead.")
+          if "&" in strip_non_prose(body):
+              errors.append("PR description contains '&' in prose. Write 'and' instead.")
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          PY

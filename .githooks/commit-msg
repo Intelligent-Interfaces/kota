@@ -22,4 +22,11 @@ if ! [[ "$COMMIT_MSG" =~ $PATTERN ]]; then
     exit 1
 fi
 
+SUBJECT_LINE=$(head -n 1 "$COMMIT_MSG_FILE")
+if [[ "$SUBJECT_LINE" == *"&"* ]]; then
+    echo "❌ Commit subject contains '&'. Please write 'and' instead."
+    echo "Actual subject: $SUBJECT_LINE"
+    exit 1
+fi
+
 exit 0
