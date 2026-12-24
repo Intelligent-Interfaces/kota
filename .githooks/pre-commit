@@ -102,5 +102,12 @@ if [ -n "$STAGED_MD" ] && command -v python3 &> /dev/null; then
     fi
 fi
 
+# 6. Check staged files for trailing whitespace and conflict markers
+echo "Checking staged whitespace..."
+if ! git diff --cached --check; then
+    echo "❌ Whitespace check failed. Remove trailing whitespace or conflict markers."
+    exit 1
+fi
+
 echo "✅ All pre-commit checks passed!"
 exit 0
