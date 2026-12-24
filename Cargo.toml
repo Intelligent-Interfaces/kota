@@ -41,8 +41,8 @@ uuid = { version = "1", features = ["v4"] }
 # Error handling
 anyhow = "1"
 
-# Turso / SQLite Persistent Memory
-libsql = "0.9"
+# Turso / SQLite Persistent Memory (local SQLite only; omit remote/TLS features)
+libsql = { version = "0.9", default-features = false, features = ["core"] }
 
 # Web Server (Remote Controller)
 axum = { version = "0.7", features = ["ws"] }
