@@ -8,7 +8,7 @@ on:
 
 jobs:
   rust-check:
-    name: Rust Checks, Docs & Tests (${{ matrix.os }})
+    name: Rust Checks, Docs, and Tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -53,7 +53,7 @@ jobs:
           ignore: RUSTSEC-2026-0104, RUSTSEC-2026-0049, RUSTSEC-2026-0099, RUSTSEC-2026-0098, RUSTSEC-2026-0258
 
   python-check:
-    name: Python Linting, Formatting & Typing
+    name: Python Linting, Formatting, and Typing
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -63,7 +63,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Linting & Typing Tools
+      - name: Install Linting and Typing Tools
         # Pin ruff to match the local version (0.4.4) to prevent notebook formatting discrepancies
         run: pip install ruff==0.4.4 mypy pandas pandas-stubs matplotlib
 
@@ -77,7 +77,7 @@ jobs:
         run: mypy . --ignore-missing-imports
 
   go-check:
-    name: Go Checks & Tests (${{ matrix.os }})
+    name: Go Checks and Tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
