@@ -87,9 +87,22 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.22'
+          go-version-file: go/go.mod
 
-      - name: Run Go tests
+      - name: Check Go formatting
+        working-directory: go
         run: |
-          cd go
-          go test -v ./...
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "The following Go files are not formatted with gofmt:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Vet Go code
+        working-directory: go
+        run: go vet ./...
+
+      - name: Run Go tests with race detector
+        working-directory: go
+        run: go test -v -race ./...
