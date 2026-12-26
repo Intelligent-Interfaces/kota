@@ -19,11 +19,11 @@ This repository has been indexed for agent consumption. Use this map to quickly 
   - test_tui_md.rs
   - go/
     - go.mod
-    - coordinator/
-      - coordinator.go
     - search_wiki/
       - search_wiki.go
       - search_wiki_test.go
+    - coordinator/
+      - coordinator.go
     - watchdog/
       - watchdog.go
       - watchdog_test.go
@@ -37,16 +37,8 @@ This repository has been indexed for agent consumption. Use this map to quickly 
     - Pipfile
     - requirements.txt
   - scripts/
+    - check_no_ampersand.py
     - generate_agent_docs.py
-  - meta_search/
-    - anthropic_caching.py
-    - claude_wrapper.py
-    - forest_dew_benchmark.py
-    - kota_domain.py
-    - meta_harness.py
-    - run_eval.sh
-    - logs/
-      - evolution_summary.jsonl
   - src/
     - agent.rs
     - events.rs
@@ -64,8 +56,23 @@ This repository has been indexed for agent consumption. Use this map to quickly 
     - tui.rs
     - verifier.rs
     - vertex.rs
+  - meta_search/
+    - anthropic_caching.py
+    - claude_wrapper.py
+    - forest_dew_benchmark.py
+    - kota_domain.py
+    - meta_harness.py
+    - run_eval.sh
+    - logs/
+      - evolution_summary.jsonl
 
 ## Module Documentation
+
+### `scripts/check_no_ampersand.py`
+
+```text
+Check prose, titles, and commit messages for disallowed ampersands.
+```
 
 ### `meta_search/claude_wrapper.py`
 
