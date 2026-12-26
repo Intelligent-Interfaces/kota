@@ -3,8 +3,15 @@ name: Kota CI
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   pull_request:
     branches: [ main ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  workflow_dispatch:
 
 jobs:
   rust-check:
@@ -13,8 +20,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Run macOS on push to main to avoid blocking PRs on hosted arm64 runner capacity outages.
-        os: ${{ fromJSON(github.event_name == 'push' && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
+        # Run macOS on manual workflow_dispatch to avoid 15m hosted arm64 capacity timeouts on push/PR.
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@v4
 
@@ -81,7 +88,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # Run macOS on manual workflow_dispatch to avoid 15m hosted arm64 capacity timeouts on push/PR.
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@v4
 
